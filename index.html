@@ -1,0 +1,1106 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>АНТИ-КАЗИНО // RTP ~70%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070d;
+      --panel: #0c0f1d;
+      --panel-2: #11162a;
+      --cyan: #00f5d4;
+      --magenta: #ff2a85;
+      --yellow: #ffe600;
+      --purple: #9b5de5;
+      --text: #e8eefc;
+      --muted: #6f7da3;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Электронная неоновая сетка на фоне */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(155, 93, 229, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(255, 42, 133, 0.12), transparent 38%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .font-display { font-family: 'Orbitron', 'JetBrains Mono', monospace; }
+
+    .cyber-panel {
+      background: linear-gradient(145deg, rgba(14, 18, 36, 0.94), rgba(9, 11, 22, 0.96));
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .cyber-card {
+      background: rgba(12, 15, 29, 0.9);
+      border: 1px solid rgba(111, 125, 163, 0.28);
+    }
+
+    .neon-cyan { color: var(--cyan); text-shadow: 0 0 10px rgba(0, 245, 212, 0.55); }
+    .neon-magenta { color: var(--magenta); text-shadow: 0 0 10px rgba(255, 42, 133, 0.55); }
+    .neon-yellow { color: var(--yellow); text-shadow: 0 0 10px rgba(255, 230, 0, 0.5); }
+    .neon-purple { color: var(--purple); text-shadow: 0 0 10px rgba(155, 93, 229, 0.5); }
+
+    .cyber-btn {
+      position: relative;
+      font-family: 'Orbitron', 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      cursor: pointer;
+    }
+
+    .cyber-btn:active:not(:disabled) { transform: scale(0.97); }
+    .cyber-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .btn-cyan {
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.2), rgba(0, 245, 212, 0.35));
+      border: 1px solid var(--cyan);
+      color: #d9fff9;
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.22);
+    }
+    .btn-cyan:hover:not(:disabled) { box-shadow: 0 0 22px rgba(0, 245, 212, 0.45); }
+
+    .btn-magenta {
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(255, 42, 133, 0.4));
+      border: 1px solid var(--magenta);
+      color: #ffe3f0;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.24);
+    }
+    .btn-magenta:hover:not(:disabled) { box-shadow: 0 0 22px rgba(255, 42, 133, 0.48); }
+
+    .btn-yellow {
+      background: linear-gradient(90deg, rgba(255, 230, 0, 0.18), rgba(255, 230, 0, 0.32));
+      border: 1px solid var(--yellow);
+      color: #fffbd1;
+      box-shadow: 0 0 14px rgba(255, 230, 0, 0.2);
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, rgba(155, 93, 229, 0.22), rgba(155, 93, 229, 0.38));
+      border: 1px solid var(--purple);
+      color: #f1e6ff;
+      box-shadow: 0 0 14px rgba(155, 93, 229, 0.25);
+    }
+
+    .tab-btn {
+      background: rgba(12, 15, 29, 0.85);
+      border: 1px solid rgba(111, 125, 163, 0.32);
+      color: var(--muted);
+      transition: all 0.15s ease;
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.2), rgba(155, 93, 229, 0.18));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.22);
+    }
+
+    .tab-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Слоты */
+    .reel-window {
+      background: linear-gradient(180deg, #05060b 0%, #0f1428 50%, #05060b 100%);
+      border: 2px solid rgba(0, 245, 212, 0.45);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 245, 212, 0.14);
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-spinning {
+      animation: reelPulse 0.16s infinite alternate;
+      filter: blur(0.6px);
+    }
+
+    @keyframes reelPulse {
+      from { transform: translateY(-6px); opacity: 0.72; }
+      to { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* Кейс рулетка */
+    .roulette-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #05060b;
+      border: 1px solid rgba(155, 93, 229, 0.55);
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.95);
+    }
+
+    .roulette-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: var(--yellow);
+      box-shadow: 0 0 12px var(--yellow);
+      z-index: 10;
+    }
+
+    .roulette-track {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+      will-change: transform;
+    }
+
+    .roulette-item {
+      flex: 0 0 96px;
+      height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(16, 20, 40, 0.9);
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* Мины */
+    .mine-cell {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, #12172f, #0a0d1c);
+      border: 1px solid rgba(0, 245, 212, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .mine-cell:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.1);
+    }
+
+    .mine-cell.safe {
+      background: linear-gradient(145deg, rgba(0, 245, 212, 0.22), rgba(0, 140, 120, 0.2));
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 12px rgba(0, 245, 212, 0.28);
+    }
+
+    .mine-cell.boom {
+      background: linear-gradient(145deg, rgba(255, 42, 133, 0.35), rgba(140, 12, 58, 0.35));
+      border-color: var(--magenta);
+      box-shadow: inset 0 0 14px rgba(255, 42, 133, 0.45);
+    }
+
+    /* Башня (Здания) */
+    .tower-door {
+      background: rgba(12, 16, 34, 0.9);
+      border: 1px solid rgba(155, 93, 229, 0.32);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .tower-door.active-row {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.15);
+    }
+
+    .tower-door.active-row:hover {
+      background: rgba(0, 245, 212, 0.2);
+    }
+
+    .tower-door.safe-door {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.24);
+      color: var(--cyan);
+    }
+
+    .tower-door.trap-door {
+      border-color: var(--magenta);
+      background: rgba(255, 42, 133, 0.28);
+      color: var(--magenta);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="relative z-10">
+  <div class="relative z-10 max-w-5xl mx-auto px-3 py-3 sm:px-5 sm:py-5 pb-12">
+
+    <!-- ШАПКА -->
+    <header class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 bg-[#00f5d4] rotate-45 shadow-[0_0_10px_#00f5d4]"></span>
+          <h1 class="font-display text-lg sm:text-2xl font-black tracking-wider neon-cyan">АНТИ-КАЗИНО</h1>
+          <span class="text-[10px] sm:text-xs px-2 py-0.5 border border-[#ff2a85] text-[#ff2a85] bg-[#ff2a85]/10 font-bold">RTP ~70%</span>
+        </div>
+        <p class="text-[11px] sm:text-xs text-[#6f7da3] mt-0.5">Симулятор отрицательного ожидания: посмотри, как математика забирает баланс</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="soundToggleBtn" type="button" class="cyber-btn btn-purple text-[11px] px-3 py-2" title="Звук">
+          ЗВУК: ВКЛ
+        </button>
+        <button id="resetTopBtn" type="button" class="cyber-btn btn-magenta text-[11px] px-3 py-2" title="Сбросить счёт">
+          СБРОС
+        </button>
+      </div>
+    </header>
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТИСТИКИ + ГРАФИК -->
+    <section class="cyber-panel p-3 sm:p-4 mb-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-3">
+        <div class="cyber-card p-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-[#6f7da3]">Баланс</div>
+          <div id="statBalance" class="font-display text-lg sm:text-xl font-black neon-cyan mt-0.5">1000.00</div>
+        </div>
+        <div class="cyber-card p-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-[#6f7da3]">Чистый итог</div>
+          <div id="statProfit" class="font-display text-lg sm:text-xl font-black text-white mt-0.5">0.00</div>
+        </div>
+        <div class="cyber-card p-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-[#6f7da3]">Всего ставок</div>
+          <div id="statBets" class="font-display text-lg sm:text-xl font-black neon-yellow mt-0.5">0</div>
+        </div>
+        <div class="cyber-card p-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-[#6f7da3]">Реальный RTP</div>
+          <div id="statRtp" class="font-display text-lg sm:text-xl font-black neon-purple mt-0.5">—</div>
+        </div>
+      </div>
+
+      <div class="relative bg-[#05070e] border border-[#00f5d4]/20 p-1.5">
+        <div class="flex items-center justify-between text-[10px] text-[#6f7da3] px-1 mb-1">
+          <span>ГРАФИК БАЛАНСА (от ставки к ставке)</span>
+          <span class="text-[#ffe600]">— — СТАРТ: 1000</span>
+        </div>
+        <canvas id="balanceChart" height="92"></canvas>
+      </div>
+    </section>
+
+    <!-- ОБЩИЙ БЛОК СТАВКИ -->
+    <section id="globalBetBar" class="cyber-panel p-3 mb-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] uppercase text-[#6f7da3]">Ставка (1–100):</span>
+        <input id="betInput" type="number" min="1" max="100" step="1" value="25"
+          class="w-20 bg-[#05070e] border border-[#00f5d4]/60 text-[#00f5d4] font-display font-bold text-center py-1.5 px-2 focus:outline-none focus:border-[#ffe600]" />
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-bet="10" class="bet-preset cyber-btn btn-cyan text-[10px] px-2.5 py-1.5">10</button>
+        <button type="button" data-bet="25" class="bet-preset cyber-btn btn-cyan text-[10px] px-2.5 py-1.5">25</button>
+        <button type="button" data-bet="50" class="bet-preset cyber-btn btn-cyan text-[10px] px-2.5 py-1.5">50</button>
+        <button type="button" data-bet="100" class="bet-preset cyber-btn btn-yellow text-[10px] px-2.5 py-1.5">MAX 100</button>
+      </div>
+      <div id="statusMsg" class="text-xs text-[#ffe600] min-h-[18px] w-full sm:w-auto sm:text-right">
+        Готово к тесту. Выбери режим.
+      </div>
+    </section>
+
+    <!-- НАВИГАЦИЯ ПО 5 РЕЖИМАМ -->
+    <nav class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-3">
+      <button type="button" data-mode="crash" class="tab-btn active py-2.5 px-1 text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1">
+        <span class="text-base leading-none">✈️</span>
+        <span class="truncate max-w-full">Самолётик</span>
+      </button>
+      <button type="button" data-mode="slots" class="tab-btn py-2.5 px-1 text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1">
+        <span class="text-base leading-none">🎰</span>
+        <span class="truncate max-w-full">Слоты</span>
+      </button>
+      <button type="button" data-mode="cases" class="tab-btn py-2.5 px-1 text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1">
+        <span class="text-base leading-none">📦</span>
+        <span class="truncate max-w-full">Кейсы</span>
+      </button>
+      <button type="button" data-mode="tower" class="tab-btn py-2.5 px-1 text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1">
+        <span class="text-base leading-none">🏢</span>
+        <span class="truncate max-w-full">Здания</span>
+      </button>
+      <button type="button" data-mode="mines" class="tab-btn py-2.5 px-1 text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1">
+        <span class="text-base leading-none">💣</span>
+        <span class="truncate max-w-full">Мины</span>
+      </button>
+    </nav>
+
+    <!-- ИГРОВАЯ ПАНЕЛЬ -->
+    <main class="cyber-panel p-3 sm:p-5">
+
+      <!-- 1. САМОЛЁТИК (CRASH) -->
+      <div id="mode-crash" class="mode-panel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="font-display text-sm sm:text-base font-bold neon-cyan">САМОЛЁТИК // CRASH</h2>
+          <div class="text-[11px] text-[#6f7da3]">Высокий шанс мгновенного краха x1.00–x1.20</div>
+        </div>
+
+        <div id="crashHistory" class="flex flex-wrap gap-1.5 mb-2 min-h-[24px]"></div>
+
+        <div class="relative bg-[#05070e] border border-[#00f5d4]/30 mb-3 overflow-hidden">
+          <canvas id="crashCanvas" height="230"></canvas>
+          <div id="crashMultOverlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <div id="crashMultText" class="font-display text-4xl sm:text-5xl font-black neon-cyan">1.00x</div>
+            <div id="crashSubText" class="text-xs text-[#6f7da3] mt-1">Ожидание запуска...</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="crashStartBtn" type="button" class="cyber-btn btn-cyan py-3 text-sm">ЗАПУСТИТЬ</button>
+          <button id="crashCashoutBtn" type="button" class="cyber-btn btn-yellow py-3 text-sm" disabled>ЗАБРАТЬ (0.00)</button>
+        </div>
+      </div>
+
+      <!-- 2. СЛОТЫ -->
+      <div id="mode-slots" class="mode-panel hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-sm sm:text-base font-bold neon-magenta">СЛОТЫ // 3 БАРАБАНА</h2>
+          <div class="text-[11px] text-[#6f7da3]">Частые «почти-выигрыши» для иллюзии удачи</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="md:col-span-2">
+            <div class="grid grid-cols-3 gap-2.5 mb-4">
+              <div id="reel0" class="reel-window text-4xl sm:text-5xl">◆</div>
+              <div id="reel1" class="reel-window text-4xl sm:text-5xl">▲</div>
+              <div id="reel2" class="reel-window text-4xl sm:text-5xl">★</div>
+            </div>
+            <button id="slotSpinBtn" type="button" class="cyber-btn btn-magenta w-full py-3.5 text-sm">КРУТИТЬ</button>
+            <div id="slotResultText" class="text-center text-xs mt-2.5 min-h-[18px] text-[#6f7da3]">Нажми «Крутить» для спина</div>
+          </div>
+
+          <div class="cyber-card p-3 text-xs">
+            <div class="font-display text-[11px] neon-yellow mb-2">ТАБЛИЦА ВЫПЛАТ (3 в ряд)</div>
+            <ul class="space-y-1.5 text-[#d8e1f7]">
+              <li class="flex justify-between"><span><b class="text-[#00f5d4]">◆ ◆ ◆</b> Ромб</span><span class="neon-cyan">x2.5</span></li>
+              <li class="flex justify-between"><span><b class="text-[#9b5de5]">▲ ▲ ▲</b> Треуг.</span><span class="neon-purple">x4</span></li>
+              <li class="flex justify-between"><span><b class="text-[#ffe600]">★ ★ ★</b> Звезда</span><span class="neon-yellow">x8</span></li>
+              <li class="flex justify-between"><span><b class="text-[#ff2a85]">7 7 7</b> Семёрка</span><span class="neon-magenta">x20</span></li>
+              <li class="flex justify-between"><span><b>☠ ☠ ☠</b> Череп</span><span class="text-[#6f7da3]">x0</span></li>
+              <li class="flex justify-between border-t border-white/10 pt-1 text-[11px] text-[#6f7da3]">
+                <span>2 одинаковых (кроме ☠)</span><span>x0.4</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. КЕЙСЫ -->
+      <div id="mode-cases" class="mode-panel hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-sm sm:text-base font-bold neon-purple">КЕЙСЫ // ЛУТБОКСЫ</h2>
+          <div class="text-[11px] text-[#6f7da3]">В основном падает мусор за 0–15 монет</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+          <button type="button" data-case="bronze" class="case-select-btn cyber-card p-3 text-left border-[#cd7f32]/60 hover:border-[#ffe600] transition">
+            <div class="font-display text-xs font-bold text-[#ffb86c]">БРОНЗОВЫЙ</div>
+            <div class="text-lg font-display font-black text-white mt-1">25 монет</div>
+            <div class="text-[10px] text-[#6f7da3] mt-1">Макс. дроп: 60 • RTP ~70%</div>
+          </button>
+          <button type="button" data-case="neon" class="case-select-btn cyber-card p-3 text-left border-[#00f5d4]/60 hover:border-[#ffe600] transition">
+            <div class="font-display text-xs font-bold neon-cyan">НЕОНОВЫЙ</div>
+            <div class="text-lg font-display font-black text-white mt-1">50 монет</div>
+            <div class="text-[10px] text-[#6f7da3] mt-1">Макс. дроп: 130 • RTP ~70%</div>
+          </button>
+          <button type="button" data-case="cyber" class="case-select-btn cyber-card p-3 text-left border-[#ff2a85]/60 hover:border-[#ffe600] transition">
+            <div class="font-display text-xs font-bold neon-magenta">КИБЕР-ПРЕМИУМ</div>
+            <div class="text-lg font-display font-black text-white mt-1">100 монет</div>
+            <div class="text-[10px] text-[#6f7da3] mt-1">Макс. дроп: 280 • RTP ~70%</div>
+          </button>
+        </div>
+
+        <div class="roulette-wrap mb-3">
+          <div class="roulette-marker"></div>
+          <div id="rouletteTrack" class="roulette-track"></div>
+        </div>
+
+        <div id="caseResultText" class="text-center text-xs min-h-[20px] text-[#6f7da3]">
+          Нажми на любой кейс, чтобы открыть его
+        </div>
+      </div>
+
+      <!-- 4. ЗДАНИЯ (БАШНЯ) -->
+      <div id="mode-tower" class="mode-panel hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-sm sm:text-base font-bold neon-yellow">ЗДАНИЯ // БАШНЯ (6 ЭТАЖЕЙ)</h2>
+          <div class="text-[11px] text-[#6f7da3]">1 безопасный сектор или обвал. Риск растёт</div>
+        </div>
+
+        <div id="towerGrid" class="max-w-md mx-auto space-y-2 mb-4"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 ga
+          p-2.5">
+          <button id="towerCashoutBtn" type="button" class="cyber-btn btn-yellow py-3 text-sm" disabled>ЗАБРАТЬ (0.00)</button>
+          <button id="towerResetBtn" type="button" class="cyber-btn btn-cyan py-3 text-sm">НОВЫЙ ПОДЪЁМ</button>
+        </div>
+        <div id="towerInfoText" class="text-center text-xs mt-2.5 text-[#6f7da3]">
+          Сделай ставку и нажми «Новый подъём» или выбери дверь на 1-м этаже
+        </div>
+      </div>
+
+      <!-- 5. МИНЫ -->
+      <div id="mode-mines" class="mode-panel hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-sm sm:text-base font-bold neon-cyan">МИНЫ // 5×5</h2>
+          <div class="flex items-center gap-2 text-xs">
+            <label for="minesCountSelect" class="text-[#6f7da3]">Мин:</label>
+            <select id="minesCountSelect" class="bg-[#05070e] border border-[#00f5d4]/50 text-[#00f5d4] px-2 py-1">
+              <option value="5" selected>5</option>
+              <option value="8">8</option>
+              <option value="12">12</option>
+              <option value="18">18</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="minesGrid" class="grid grid-cols-5 gap-2 max-w-sm mx-auto mb-4"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="minesStartBtn" type="button" class="cyber-btn btn-cyan py-3 text-sm">НАЧАТЬ РАУНД</button>
+          <button id="minesCashoutBtn" type="button" class="cyber-btn btn-yellow py-3 text-sm" disabled>ЗАБРАТЬ (0.00)</button>
+        </div>
+        <div id="minesInfoText" class="text-center text-xs mt-2.5 text-[#6f7da3]">
+          Открывай клетки: множитель растёт, но одна мина сжигает ставку
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРИ ОБНУЛЕНИИ -->
+  <div id="bustModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="cyber-panel max-w-md w-full p-5 text-center border-[#ff2a85]">
+      <div class="font-display text-xl font-black neon-magenta mb-2">БАЛАНС ИСЧЕРПАН</div>
+      <p class="text-xs text-[#d8e1f7] mb-4">
+        1000 монет ушли в минус — именно так работает отрицательное матожидание на дистанции.
+      </p>
+      <div id="bustStats" class="cyber-card p-3 text-xs space-y-1 mb-4 text-left"></div>
+      <button id="bustResetBtn" type="button" class="cyber-btn btn-cyan w-full py-3 text-sm">
+        СБРОСИТЬ НА 1000
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const START_BALANCE = 1000;
+      const MAX_BET = 100;
+      const RTP_TARGET = 0.7;
+
+      const state = {
+        balance: START_BALANCE,
+        totalWagered: 0,
+        totalReturned: 0,
+        betsCount: 0,
+        history: [START_BALANCE],
+        sound: true,
+        locked: false,
+        mode: 'crash'
+      };
+
+      // Звуки через Web Audio API
+      let audioCtx = null;
+      function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.06) {
+        if (!state.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      const el = {
+        balance: document.getElementById('statBalance'),
+        profit: document.getElementById('statProfit'),
+        bets: document.getElementById('statBets'),
+        rtp: document.getElementById('statRtp'),
+        chart: document.getElementById('balanceChart'),
+        betInput: document.getElementById('betInput'),
+        status: document.getElementById('statusMsg'),
+        soundBtn: document.getElementById('soundToggleBtn'),
+        resetBtn: document.getElementById('resetTopBtn'),
+        bustModal: document.getElementById('bustModal'),
+        bustStats: document.getElementById('bustStats'),
+        bustResetBtn: document.getElementById('bustResetBtn')
+      };
+
+      function getBet() {
+        let v = Math.floor(Number(el.betInput.value) || 1);
+        v = Math.max(1, Math.min(MAX_BET, v));
+        el.betInput.value = String(v);
+        return v;
+      }
+
+      function setStatus(msg, color = '#ffe600') {
+        el.status.textContent = msg;
+        el.status.style.color = color;
+      }
+
+      function setLocked(locked) {
+        state.locked = locked;
+        el.betInput.disabled = locked;
+        document.querySelectorAll('.bet-preset, .tab-btn, .case-select-btn, #resetTopBtn').forEach(btn => {
+          btn.disabled = locked;
+        });
+      }
+
+      function recordWager(stake, payout) {
+        state.betsCount += 1;
+        state.totalWagered += stake;
+        state.totalReturned += payout;
+        state.balance = Math.max(0, Number((state.balance - stake + payout).toFixed(2)));
+        state.history.push(state.balance);
+        if (state.history.length > 120) state.history.shift();
+        renderStats();
+        checkBust();
+      }
+
+      function checkBust() {
+        if (state.balance <= 0 && !state.locked) {
+          const loss = (state.totalWagered - state.totalReturned).toFixed(2);
+          const realRtp = state.totalWagered > 0 ? ((state.totalReturned / state.totalWagered) * 100).toFixed(1) : '0.0';
+          el.bustStats.innerHTML = `
+            <div>Ставок сделано: <b>${state.betsCount}</b></div>
+            <div>Поставлено всего: <b>${state.totalWagered.toFixed(2)}</b></div>
+            <div>Возвращено: <b>${state.totalReturned.toFixed(2)}</b></div>
+            <div>Чистый убыток: <b class="text-[#ff2a85]">-${loss}</b></div>
+            <div>Фактический RTP: <b>${realRtp}%</b></div>
+          `;
+          el.bustModal.classList.remove('hidden');
+          el.bustModal.classList.add('flex');
+        }
+      }
+
+      function resetAll() {
+        state.balance = START_BALANCE;
+        state.totalWagered = 0;
+        state.totalReturned = 0;
+        state.betsCount = 0;
+        state.history = [START_BALANCE];
+        el.bustModal.classList.add('hidden');
+        el.bustModal.classList.remove('flex');
+        renderStats();
+        initTowerBoard();
+        initMinesBoard();
+        setStatus('Баланс сброшен до 1000.');
+      }
+
+      function renderStats() {
+        el.balance.textContent = state.balance.toFixed(2);
+        const profit = state.balance - START_BALANCE;
+        el.profit.textContent = (profit >= 0 ? '+' : '') + profit.toFixed(2);
+        el.profit.className = 'font-display text-lg sm:text-xl font-black mt-0.5 ' +
+          (profit >= 0 ? 'neon-cyan' : 'neon-magenta');
+        el.bets.textContent = String(state.betsCount);
+        el.rtp.textContent = state.totalWagered > 0
+          ? ((state.totalReturned / state.totalWagered) * 100).toFixed(1) + '%'
+          : '—';
+        drawBalanceChart();
+      }
+
+      function drawBalanceChart() {
+        const canvas = el.chart;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width));
+        const h = 92;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const data = state.history;
+        const maxVal = Math.max(START_BALANCE * 1.15, ...data);
+        const minVal = 0;
+        const toY = v => h - 10 - ((v - minVal) / (maxVal - minVal || 1)) * (h - 20);
+
+        // Линия старта 1000
+        const startY = toY(START_BALANCE);
+        ctx.strokeStyle = 'rgba(255, 230, 0, 0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, startY);
+        ctx.lineTo(w, startY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (data.length < 2) return;
+        ctx.strokeStyle = '#00f5d4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        data.forEach((v, i) => {
+          const x = (i / (data.length - 1)) * (w - 8) + 4;
+          const y = toY(v);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      // Навигация
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.mode-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'mode-' + state.mode);
+          });
+        });
+      });
+
+      document.querySelectorAll('.bet-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          el.betInput.value = btn.dataset.bet;
+          getBet();
+        });
+      });
+
+      el.soundBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        el.soundBtn.textContent = state.sound ? 'ЗВУК: ВКЛ' : 'ЗВУК: ВЫКЛ';
+      });
+      el.resetBtn.addEventListener('click', resetAll);
+      el.bustResetBtn.addEventListener('click', resetAll);
+
+      // 1. САМОЛЁТИК
+      const crashCanvas = document.getElementById('crashCanvas');
+      const crashStartBtn = document.getElementById('crashStartBtn');
+      const crashCashoutBtn = document.getElementById('crashCashoutBtn');
+      const crashMultText = document.getElementById('crashMultText');
+      const crashSubText = document.getElementById('crashSubText');
+      const crashHistoryEl = document.getElementById('crashHistory');
+      let crashTimer = null;
+      let crashActive = false;
+
+      function sampleCrashPoint() {
+        const r = Math.random();
+        if (r < 0.36) return 1.0 + Math.random() * 0.18;
+        const raw = (RTP_TARGET * 0.99) / Math.max(0.01, 1 - r);
+        return Math.max(1.0, Math.min(12, Number(raw.toFixed(2))));
+      }
+
+      function drawCrash(points, crashed) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(280, Math.floor(crashCanvas.getBoundingClientRect().width));
+        const h = 230;
+        if (crashCanvas.width !== w * dpr || crashCanvas.height !== h * dpr) {
+          crashCanvas.width = w * dpr;
+          crashCanvas.height = h * dpr;
+        }
+        const ctx = crashCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        if (!points.length) return;
+        const maxM = Math.max(2, ...points.map(p => p.m));
+        ctx.strokeStyle = crashed ? '#ff2a85' : '#00f5d4';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const x = (i / Math.max(1, points.length - 1)) * (w - 24) + 12;
+          const y = h - 18 - ((p.m - 1) / (maxM - 1)) * (h - 42);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      crashStartBtn.addEventListener('click', () => {
+        if (crashActive) return;
+        const stake = getBet();
+        if (state.balance < stake) return setStatus('Недостаточно монет.', '#ff2a85');
+        crashActive = true;
+        setLocked(true);
+        crashStartBtn.disabled = true;
+        crashCashoutBtn.disabled = false;
+        const crashAt = sampleCrashPoint();
+        let mult = 1.0;
+        const pts = [{ m: 1.0 }];
+        const startT = performance.now();
+
+        function tick(now) {
+          const dt = (now - startT) / 1000;
+          mult = Number((1 + Math.pow(dt, 1.35) * 0.45).toFixed(2));
+          if (mult >= crashAt) {
+            pts.push({ m: crashAt });
+            drawCrash(pts, true);
+            crashMultText.textContent = crashAt.toFixed(2) + 'x';
+            crashMultText.className = 'font-display text-4xl sm:text-5xl font-black neon-magenta';
+            crashSubText.textContent = `Крах! Потеряно ${stake}`;
+            playTone(130, 0.25, 'sawtooth', 0.08);
+            const tag = document.createElement('span');
+            tag.className = 'text-[10px] px-1.5 py-0.5 border border-[#ff2a85] text-[#ff2a85]';
+            tag.textContent = crashAt.toFixed(2) + 'x';
+            crashHistoryEl.prepend(tag);
+            crashActive = false;
+            crashCashoutBtn.disabled = true;
+            crashStartBtn.disabled = false;
+            setLocked(false);
+            recordWager(stake, 0);
+            return;
+          }
+          pts.push({ m: mult });
+          drawCrash(pts, false);
+          crashMultText.textContent = mult.toFixed(2) + 'x';
+          crashMultText.className = 'font-display text-4xl sm:text-5xl font-black neon-cyan';
+          crashSubText.textContent = 'В полёте...';
+          crashCashoutBtn.textContent = `ЗАБРАТЬ (${(stake * mult).toFixed(2)})`;
+          playTone(420 + mult * 80, 0.03, 'triangle', 0.02);
+          crashTimer = requestAnimationFrame(tick);
+        }
+
+        crashCashoutBtn.onclick = () => {
+          if (!crashActive) return;
+          cancelAnimationFrame(crashTimer);
+          const payout = Number((stake * mult).toFixed(2));
+          crashActive = false;
+          crashCashoutBtn.disabled = true;
+          crashStartBtn.disabled = false;
+          crashSubText.textContent = `Забрано +${payout}`;
+          playTone(760, 0.14, 'sine', 0.07);
+          setLocked(false);
+          recordWager(stake, payout);
+        };
+
+        crashTimer = requestAnimationFrame(tick);
+      });
+
+      // 2. СЛОТЫ
+      const slotSyms = [
+        { sym: '◆', mult: 2.5, w: 6 },
+        { sym: '▲', mult: 4, w: 3 },
+        { sym: '★', mult: 8, w: 1.5 },
+        { sym: '7', mult: 20, w: 0.4 },
+        { sym: '☠', mult: 0, w: 18 }
+      ];
+      document.getElementById('slotSpinBtn').addEventListener('click', () => {
+        if (state.locked) return;
+        const stake = getBet();
+        if (state.balance < stake) return setStatus('Недостаточно монет.', '#ff2a85');
+        setLocked(true);
+        const reels = [0, 1, 2].map(i => document.getElementById('reel' + i));
+        reels.forEach(r => r.classList.add('reel-spinning'));
+        const pickWeighted = () => {
+          const total = slotSyms.reduce((s, x) => s + x.w, 0);
+          let r = Math.random() * total;
+          for (const x of slotSyms) { r -= x.w; if (r <= 0) return x; }
+          return slotSyms[slotSyms.length - 1];
+        };
+        const res = [pickWeighted(), pickWeighted(), pickWeighted()];
+        setTimeout(() => {
+          reels.forEach((r, i) => { r.classList.remove('reel-spinning'); r.textContent = res[i].sym; });
+          let payout = 0;
+          if (res[0].sym === res[1].sym && res[1].sym === res[2].sym) {
+            payout = stake * res[0].mult;
+          } else if (
+            (res[0].sym === res[1].sym && res[0].sym !== '☠') ||
+            (res[1].sym === res[2].sym && res[1].sym !== '☠') ||
+            (res[0].sym === res[2].sym && res[0].sym !== '☠')
+          ) {
+            payout = stake * 0.4;
+          }
+          payout = Number(payout.toFixed(2));
+          document.getElementById('slotResultText').textContent = payout > 0
+                        ? `Выплата: ${payout} (при ставке ${stake})`
+            : `Мимо. Минус ${stake}`;
+          playTone(payout > 0 ? 640 : 180, 0.14, payout > 0 ? 'sine' : 'sawtooth', 0.06);
+          setLocked(false);
+          recordWager(stake, payout);
+        }, 550);
+      });
+
+      // 3. КЕЙСЫ
+      const caseDefs = {
+        bronze: { price: 25, drops: [0, 5, 10, 15, 25, 60], weights: [45, 25, 15, 10, 4, 1] },
+        neon: { price: 50, drops: [0, 10, 20, 35, 65, 130], weights: [45, 24, 15, 10, 5, 1] },
+        cyber: { price: 100, drops: [0, 20, 40, 75, 140, 280], weights: [46, 23, 15, 10, 5, 1] }
+      };
+      const track = document.getElementById('rouletteTrack');
+      document.querySelectorAll('.case-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          const cfg = caseDefs[btn.dataset.case];
+          if (state.balance < cfg.price) return setStatus('Не хватает монет на кейс.', '#ff2a85');
+          setLocked(true);
+          const sumW = cfg.weights.reduce((a, b) => a + b, 0);
+          let r = Math.random() * sumW;
+          let win = cfg.drops[0];
+          for (let i = 0; i < cfg.drops.length; i++) {
+            r -= cfg.weights[i];
+            if (r <= 0) { win = cfg.drops[i]; break; }
+          }
+          track.innerHTML = '';
+          for (let i = 0; i < 28; i++) {
+            const val = i === 22 ? win : cfg.drops[Math.floor(Math.random() * cfg.drops.length)];
+            const card = document.createElement('div');
+            card.className = 'roulette-item';
+            card.innerHTML = `<div class="font-display text-sm font-bold ${val >= cfg.price ? 'neon-cyan' : 'text-[#6f7da3]'}">${val}</div><div class="text-[10px]">МОНЕТ</div>`;
+            track.appendChild(card);
+          }
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(0px)';
+          requestAnimationFrame(() => {
+            const wrapW = track.parentElement.clientWidth;
+            const targetX = -(22 * 104 - wrapW / 2 + 48);
+            track.style.transition = 'transform 1.4s cubic-bezier(0.12, 0.85, 0.2, 1)';
+            track.style.transform = `translateX(${targetX}px)`;
+          });
+          setTimeout(() => {
+            document.getElementById('caseResultText').textContent = `Дроп: ${win} монет (цена кейса ${cfg.price})`;
+            playTone(win >= cfg.price ? 700 : 200, 0.16, 'triangle', 0.06);
+            setLocked(false);
+            recordWager(cfg.price, win);
+          }, 1450);
+        });
+      });
+
+      // 4. ЗДАНИЯ (БАШНЯ)
+      const towerGrid = document.getElementById('towerGrid');
+      const towerCashoutBtn = document.getElementById('towerCashoutBtn');
+      const towerResetBtn = document.getElementById('towerResetBtn');
+      const towerInfo = document.getElementById('towerInfoText');
+      const towerMults = [1.25, 1.55, 1.95, 2.45, 3.1, 4.0];
+      let tower = { active: false, stake: 0, floor: 0, traps: [] };
+
+      function initTowerBoard() {
+        tower.active = false;
+        towerCashoutBtn.disabled = true;
+        towerCashoutBtn.textContent = 'ЗАБРАТЬ (0.00)';
+        towerGrid.innerHTML = '';
+        for (let f = 5; f >= 0; f--) {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-3 gap-2 items-center';
+          row.dataset.floor = String(f);
+          for (let d = 0; d < 3; d++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tower-door py-2.5 text-xs font-display font-bold';
+            btn.textContent = `Э${f + 1} · x${towerMults[f]}`;
+            btn.addEventListener('click', () => pickTowerDoor(f, d, btn));
+            row.appendChild(btn);
+          }
+          towerGrid.appendChild(row);
+        }
+      }
+
+      function startTower() {
+        const stake = getBet();
+        if (state.balance < stake) return setStatus('Недостаточно монет.', '#ff2a85');
+        tower = {
+          active: true,
+          stake,
+          floor: 0,
+          traps: Array.from({ length: 6 }, () => Math.floor(Math.random() * 3))
+        };
+        setLocked(true);
+        towerCashoutBtn.disabled = true;
+        initTowerBoard();
+        tower.active = true;
+        highlightTowerFloor();
+        towerInfo.textContent = `Этаж 1 из 6. Ставка: ${stake}`;
+      }
+
+      function highlightTowerFloor() {
+        towerGrid.querySelectorAll('[data-floor]').forEach(row => {
+          const f = Number(row.dataset.floor);
+          row.querySelectorAll('button').forEach(b => {
+            b.classList.toggle('active-row', tower.active && f === tower.floor);
+          });
+        });
+      }
+
+      function pickTowerDoor(f, d, btn) {
+        if (!tower.active || f !== tower.floor) return;
+        if (d === tower.traps[f]) {
+          btn.classList.add('trap-door');
+          btn.textContent = 'ОБВАЛ';
+          tower.active = false;
+          towerCashoutBtn.disabled = true;
+          playTone(140, 0.25, 'sawtooth', 0.08);
+          towerInfo.textContent = `Обвал на ${f + 1}-м этаже. Минус ${tower.stake}`;
+          setLocked(false);
+          recordWager(tower.stake, 0);
+          return;
+        }
+        btn.classList.add('safe-door');
+        btn.textContent = 'ОК';
+        playTone(520 + f * 65, 0.09, 'sine', 0.06);
+        const curMult = towerMults[f];
+        towerCashoutBtn.disabled = false;
+        towerCashoutBtn.textContent = `ЗАБРАТЬ (${(tower.stake * curMult).toFixed(2)})`;
+        tower.floor += 1;
+        if (tower.floor >= 6) {
+          cashoutTower();
+        } else {
+          highlightTowerFloor();
+        }
+      }
+
+      function cashoutTower() {
+        if (!tower.active || tower.floor === 0) return;
+        const payout = Number((tower.stake * towerMults[tower.floor - 1]).toFixed(2));
+        tower.active = false;
+        towerCashoutBtn.disabled = true;
+        playTone(800, 0.16, 'sine', 0.07);
+        towerInfo.textContent = `Забрано +${payout}`;
+        setLocked(false);
+        recordWager(tower.stake, payout);
+      }
+
+      towerResetBtn.addEventListener('click', startTower);
+      towerCashoutBtn.addEventListener('click', cashoutTower);
+
+      // 5. МИНЫ
+      const minesGrid = document.getElementById('minesGrid');
+      const minesCountSelect = document.getElementById('minesCountSelect');
+      const minesStartBtn = document.getElementById('minesStartBtn');
+      const minesCashoutBtn = document.getElementById('minesCashoutBtn');
+      const minesInfo = document.getElementById('minesInfoText');
+      let mines = { active: false, stake: 0, count: 5, bombs: new Set(), opened: 0 };
+
+      function initMinesBoard() {
+        mines.active = false;
+        minesCashoutBtn.disabled = true;
+        minesCashoutBtn.textContent = 'ЗАБРАТЬ (0.00)';
+        minesGrid.innerHTML = '';
+        for (let i = 0; i < 25; i++) {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'mine-cell';
+          cell.textContent = '■';
+          cell.addEventListener('click', () => openMineCell(i, cell));
+          minesGrid.appendChild(cell);
+        }
+      }
+
+      function calcMinesMult(opened, count) {
+        if (opened === 0) return 1;
+        let m = RTP_TARGET;
+        for (let i = 0; i < opened; i++) {
+          m *= 25 / Math.max(1, 25 - count - i);
+        }
+        return Number(m.toFixed(2));
+      }
+
+      minesStartBtn.addEventListener('click', () => {
+        if (mines.active) return;
+        const stake = getBet();
+        if (state.balance < stake) return setStatus('Недостаточно монет.', '#ff2a85');
+        const count = Number(minesCountSelect.value);
+        const bombs = new Set();
+        while (bombs.size < count) bombs.add(Math.floor(Math.random() * 25));
+        mines = { active: true, stake, count, bombs, opened: 0 };
+        setLocked(true);
+        minesStartBtn.disabled = true;
+        minesCashoutBtn.disabled = true;
+        initMinesBoard();
+        mines.active = true;
+        minesInfo.textContent = `Раунд начат: ${count} мин, ставка ${stake}`;
+      });
+
+      function openMineCell(i, cell) {
+        if (!mines.active || cell.dataset.done) return;
+        cell.dataset.done = '1';
+        if (mines.bombs.has(i)) {
+          cell.classList.add('boom');
+          cell.textContent = '💣';
+          mines.active = false;
+          minesCashoutBtn.disabled = true;
+          minesStartBtn.disabled = false;
+          playTone(120, 0.28, 'sawtooth', 0.09);
+          minesInfo.textContent = `Мина! Минус ${mines.stake}`;
+          setLocked(false);
+          recordWager(mines.stake, 0);
+          return;
+        }
+        mines.opened += 1;
+        cell.classList.add('safe');
+        cell.textContent = '◆';
+        playTone(580 + mines.opened * 35, 0.08, 'sine', 0.06);
+        const mult = calcMinesMult(mines.opened, mines.count);
+        minesCashoutBtn.disabled = false;
+        minesCashoutBtn.textContent = `ЗАБРАТЬ (${(mines.stake * mult).toFixed(2)})`;
+      }
+
+      minesCashoutBtn.addEventListener('click', () => {
+        if (!mines.active || mines.opened === 0) return;
+        const mult = calcMinesMult(mines.opened, mines.count);
+        const payout = Number((mines.stake * mult).toFixed(2));
+        mines.active = false;
+        minesCashoutBtn.disabled = true;
+        minesStartBtn.disabled = false;
+        playTone(820, 0.16, 'sine', 0.07);
+        minesInfo.textContent = `Забрано +${payout}`;
+        setLocked(false);
+        recordWager(mines.stake, payout);
+      });
+
+      window.addEventListener('resize', () => {
+        drawBalanceChart();
+        drawCrash([], false);
+      });
+
+      initTowerBoard();
+      initMinesBoard();
+      renderStats();
+    })();
+  </script>
+</body>
+</html>
+
+
